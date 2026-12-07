@@ -2,7 +2,7 @@
 /**
  * Plugin Name: UTM Traffic Recorder
  * Description: Records pageviews and UTM parameters, with a private WordPress admin report and CSV export.
- * Version: 2.6.17
+ * Version: 2.6.18
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Plugin URI: https://www.mtalkblog.com
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UTR_VERSION', '2.6.17' );
+define( 'UTR_VERSION', '2.6.18' );
 define( 'UTR_FILE', __FILE__ );
 require_once __DIR__ . '/includes/activity-log.php';
 require_once __DIR__ . '/includes/wa-core.php';
@@ -235,9 +235,9 @@ function utr_record_hit( WP_REST_Request $request ) {
 
 function utr_admin_menu() {
 	add_menu_page( 'Traffic Recorder', 'Traffic Recorder', 'manage_options', 'utm-traffic-recorder', 'utr_render_admin', 'dashicons-chart-area', 60 );
-	add_submenu_page( 'utm-traffic-recorder', 'Dashboard Trafik & UTM', 'Dashboard Trafik & UTM', 'manage_options', 'utm-traffic-recorder', 'utr_render_admin' );
-	add_submenu_page( 'utm-traffic-recorder', 'Dashboard Chat WA', 'Dashboard Chat WA', 'manage_options', 'utr-wa-dashboard', 'utr_render_wa_dashboard' );
-	add_submenu_page( 'utm-traffic-recorder', 'UTM Manager', 'UTM Manager', 'manage_options', 'utr-utm-manager', 'utr_render_utm_manager' );
+	add_submenu_page( 'utm-traffic-recorder', 'Overview', 'Overview', 'manage_options', 'utm-traffic-recorder', 'utr_render_admin' );
+	add_submenu_page( 'utm-traffic-recorder', 'Whatsapp Tracker', 'Whatsapp Tracker', 'manage_options', 'utr-wa-dashboard', 'utr_render_wa_dashboard' );
+	add_submenu_page( 'utm-traffic-recorder', 'Traffic Web', 'Traffic Web', 'manage_options', 'utr-utm-manager', 'utr_render_utm_manager' );
 	add_submenu_page( 'utm-traffic-recorder', 'CTA WA', 'CTA WA', 'manage_options', 'utr-whatsapp', 'utr_render_cta_manager' );
 	add_submenu_page( 'utm-traffic-recorder', 'Settings', 'Settings', 'manage_options', 'utr-settings', 'utr_render_feature_settings' );
 	add_submenu_page( 'utm-traffic-recorder', 'Log aktivitas', 'Log aktivitas', 'manage_options', 'utr-activity-log', 'utr_render_activity_log' );
@@ -457,7 +457,7 @@ function utr_render_admin() {
 		<header class="utr-header">
 			<div>
 				<p class="utr-eyebrow">ANALITIK WEBSITE</p>
-				<h1>UTM Traffic Recorder</h1><?php utr_render_header_version(); ?>
+				<h1>Overview</h1><?php utr_render_header_version(); ?>
 				<p class="utr-subtitle">Pantau kunjungan dan lihat dari mana pengunjung datang.</p>
 			</div>
 			<a class="button button-primary utr-export" href="<?php echo esc_url( $manager_url ); ?>">Lihat detail UTM <span class="dashicons dashicons-arrow-right-alt" aria-hidden="true"></span></a>
@@ -488,7 +488,7 @@ function utr_render_admin() {
 			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-groups" aria-hidden="true"></span><span class="utr-stat-label">Total sesi unik</span><strong><?php echo esc_html( number_format_i18n( $sessions ) ); ?></strong><small>Setiap tab browser dihitung satu sesi</small></div>
 			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-visibility" aria-hidden="true"></span><span class="utr-stat-label">Tampilan halaman</span><strong><?php echo esc_html( number_format_i18n( $total ) ); ?></strong><small>Semua halaman yang dibuka</small></div>
 			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-tag" aria-hidden="true"></span><span class="utr-stat-label">Kunjungan dengan UTM</span><strong><?php echo esc_html( number_format_i18n( $tagged ) ); ?></strong><small><?php echo esc_html( $attribution_rate ); ?>% dari total kunjungan</small></div>
-			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-format-chat" aria-hidden="true"></span><span class="utr-stat-label">Klik Chat WA</span><strong><?php echo esc_html( number_format_i18n( $wa_clicks ) ); ?></strong><small><?php echo esc_html( number_format_i18n( $wa_click_sessions ) ); ?> sesi pengunjung; lihat UTM lengkap di <a href="<?php echo esc_url( admin_url( 'admin.php?page=utr-wa-dashboard' ) ); ?>">Dashboard Chat WA</a></small></div>
+			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-format-chat" aria-hidden="true"></span><span class="utr-stat-label">Klik Chat WA</span><strong><?php echo esc_html( number_format_i18n( $wa_clicks ) ); ?></strong><small><?php echo esc_html( number_format_i18n( $wa_click_sessions ) ); ?> sesi pengunjung; lihat UTM lengkap di <a href="<?php echo esc_url( admin_url( 'admin.php?page=utr-wa-dashboard' ) ); ?>">Whatsapp Tracker</a></small></div>
 		</section>
 
 		<section class="utr-panel utr-source-panel" aria-labelledby="utr-sources-heading">
@@ -518,10 +518,23 @@ function utr_render_admin() {
 			<?php else : ?><p class="utr-empty">Belum ada klik WhatsApp pada periode ini.</p><?php endif; ?>
 		</section>
 
-		<p class="utr-footnote">Data tersimpan selama 90 hari. Pengunjung yang login tidak dihitung. Buka UTM Manager untuk melihat parameter lengkap dan mengekspor CSV.</p>
+		<p class="utr-footnote">Data tersimpan selama 90 hari. Pengunjung yang login tidak dihitung. Buka Traffic Web untuk melihat parameter lengkap dan mengekspor CSV.</p>
 		<?php utr_render_brand_footer(); ?>
 	</div>
 	<?php
+}
+
+function utr_lead_session_ids( $rows ) {
+	global $wpdb;
+	$session_ids = array_values( array_unique( array_filter( array_map( function ( $row ) {
+		return isset( $row->session_id ) && is_string( $row->session_id ) ? $row->session_id : '';
+	}, $rows ), function ( $id ) { return '' !== $id; } ) ) );
+	if ( ! $session_ids ) {
+		return array();
+	}
+	$placeholders = implode( ', ', array_fill( 0, count( $session_ids ), '%s' ) );
+	$table = utr_wa_click_table();
+	return $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT session_id FROM {$table} WHERE session_id IN ({$placeholders})", $session_ids ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- One lookup for the displayed page; all values are prepared.
 }
 
 function utr_render_utm_manager() {
@@ -536,6 +549,7 @@ function utr_render_utm_manager() {
 	$page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
 	$page = min( $page, max( 1, (int) ceil( $total / 50 ) ) );
 	$rows = utr_query_rows( $filters, 50, ( $page - 1 ) * 50 );
+	$lead_sessions = array_fill_keys( utr_lead_session_ids( $rows ), true );
 	$base = admin_url( 'admin.php?page=utr-utm-manager' );
 	$filter_args = array( 'from' => $filters[0], 'to' => $filters[1], 'source' => $filters[2], 'visitor_id' => $filters[3] );
 	$export = wp_nonce_url( add_query_arg( $filter_args, admin_url( 'admin-post.php?action=utr_export' ) ), 'utr_export' );
@@ -555,7 +569,7 @@ function utr_render_utm_manager() {
 	}
 	?>
 	<div class="wrap utr-admin">
-		<header class="utr-header"><div><p class="utr-eyebrow">DETAIL KUNJUNGAN</p><h1>UTM Manager</h1><?php utr_render_header_version(); ?><p class="utr-subtitle">Periksa semua parameter UTM yang tercatat pada setiap halaman.</p></div><a class="button button-primary utr-export" href="<?php echo esc_url( $export ); ?>"><span class="dashicons dashicons-download" aria-hidden="true"></span> Ekspor CSV</a></header><hr class="wp-header-end">
+		<header class="utr-header"><div><p class="utr-eyebrow">DETAIL KUNJUNGAN</p><h1>Traffic Web</h1><?php utr_render_header_version(); ?><p class="utr-subtitle">Periksa semua parameter UTM yang tercatat pada setiap halaman.</p></div><a class="button button-primary utr-export" href="<?php echo esc_url( $export ); ?>"><span class="dashicons dashicons-download" aria-hidden="true"></span> Ekspor CSV</a></header><hr class="wp-header-end">
 		<?php if ( isset( $_GET['utr_notice'] ) && 'url_saved' === sanitize_key( wp_unslash( $_GET['utr_notice'] ) ) ) : ?><div class="notice notice-success is-dismissible"><p>Pengaturan tampilan URL berhasil disimpan.</p></div><?php endif; ?>
 		<section class="utr-panel utr-settings-panel utr-utm-url-panel" aria-labelledby="utr-url-heading">
 			<h2 id="utr-url-heading">Tampilan URL pengunjung</h2>
@@ -599,9 +613,9 @@ function utr_render_utm_manager() {
 			<?php endforeach; ?>
 		</section>
 		<section class="utr-panel utr-table-panel" aria-labelledby="utr-manager-table-heading">
-			<div class="utr-panel-heading"><div><h2 id="utr-manager-table-heading">Detail traffic &amp; UTM</h2><p><?php echo esc_html( number_format_i18n( $total ) ); ?> pageview sesuai filter. Klik judul kolom untuk mengurutkan baris pada halaman tabel ini.</p></div></div>
+			<div class="utr-panel-heading"><div><h2 id="utr-manager-table-heading">Detail traffic &amp; UTM</h2><p><?php echo esc_html( number_format_i18n( $total ) ); ?> pageview sesuai filter. Klik judul kolom untuk mengurutkan baris pada halaman tabel ini.</p><p>Keterangan otomatis: Leads jika ID sesi memiliki riwayat klik WA yang masih tersimpan, termasuk di luar periode filter; Traffic jika belum ada. Leads menandakan klik WA, bukan konfirmasi pesan terkirim.</p></div></div>
 			<?php if ( $rows ) : ?>
-				<div class="utr-table-scroll"><table class="utr-table utr-detail-table"><thead><tr><th scope="col">Waktu</th><th scope="col">Halaman</th><th scope="col">Source</th><th scope="col">Medium</th><th scope="col">Campaign</th><th scope="col">Term</th><th scope="col">Content</th><th scope="col">Match Type</th><th scope="col">URL perujuk</th><th scope="col">ID browser</th><th scope="col">Sesi</th></tr></thead><tbody>
+				<div class="utr-table-scroll"><table class="utr-table utr-detail-table"><thead><tr><th scope="col">Waktu</th><th scope="col">Halaman</th><th scope="col">Source</th><th scope="col">Medium</th><th scope="col">Campaign</th><th scope="col">Term</th><th scope="col">Content</th><th scope="col">Match Type</th><th scope="col">URL perujuk</th><th scope="col">ID browser</th><th scope="col">Sesi</th><th scope="col">Keterangan</th></tr></thead><tbody>
 				<?php foreach ( $rows as $row ) : ?>
 					<tr>
 						<td data-label="Waktu"><time datetime="<?php echo esc_attr( gmdate( 'c', strtotime( $row->occurred_at . ' UTC' ) ) ); ?>"><?php echo esc_html( wp_date( 'd M Y, H:i', strtotime( $row->occurred_at . ' UTC' ) ) ); ?></time></td>
@@ -615,6 +629,7 @@ function utr_render_utm_manager() {
 						<td data-label="URL perujuk"><?php echo '' !== $row->referrer_url ? '<span class="utr-referrer-url">' . esc_html( $row->referrer_url ) . '</span>' : ( '' !== $row->referrer_host ? esc_html( $row->referrer_host ) : '<span class="utr-muted">-</span>' ); ?></td>
 						<td data-label="ID browser"><?php echo '' !== $row->visitor_id ? '<code title="' . esc_attr( $row->visitor_id ) . '">' . esc_html( substr( $row->visitor_id, 0, 8 ) ) . '</code>' : '<span class="utr-muted">-</span>'; ?></td>
 						<td data-label="Sesi"><code title="<?php echo esc_attr( $row->session_id ); ?>"><?php echo esc_html( substr( $row->session_id, 0, 8 ) ); ?></code></td>
+						<td data-label="Keterangan"><span class="utr-traffic-status<?php echo isset( $lead_sessions[ $row->session_id ] ) ? ' utr-traffic-status-lead' : ''; ?>"><?php echo isset( $lead_sessions[ $row->session_id ] ) ? 'Leads' : 'Traffic'; ?></span></td>
 					</tr>
 				<?php endforeach; ?>
 				</tbody></table></div>

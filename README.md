@@ -1,11 +1,11 @@
 # UTM Traffic Recorder
 
-Plugin WordPress untuk mencatat kunjungan, parameter UTM, sesi browser, dan klik CTA WhatsApp. Versi saat ini: **2.6.17**.
+Plugin WordPress untuk mencatat kunjungan, parameter UTM, sesi browser, dan klik CTA WhatsApp. Versi saat ini: **2.6.18**.
 
 ## Isi proyek
 
 - **utm-traffic-recorder/** — kode sumber plugin WordPress.
-- **dist/** — ZIP instalasi hasil build, tidak dimasukkan ke Git. Paket terbaru: `dist/2.6.17/utm-traffic-recorder-2.6.17.zip` atau `dist/utm-traffic-recorder.zip`.
+- **dist/** — ZIP instalasi hasil build, tidak dimasukkan ke Git. Paket terbaru: `dist/2.6.18/utm-traffic-recorder-2.6.18.zip` atau `dist/utm-traffic-recorder.zip`.
 - **integrations/webhook/** — kontrak JSON API netral, skema database, dan contoh receiver PHP/CodeIgniter 3/4 untuk backend apa pun.
 - **integrations/google-sheets/** — receiver Apps Script dan panduan sinkronisasi detail klik WhatsApp dari banyak website.
 - **landing-dokumentasi/** — landing page dokumentasi dan potongan HTML untuk Blogger.
@@ -43,7 +43,12 @@ tools/                 build paket portabel
 dist/                  hasil build lokal, diabaikan Git
 ```
 
-Jalankan `python tools/build-release.py`; upload `dist/utm-traffic-recorder.zip` atau ZIP versi di `dist/2.6.17/`. Arsip keluaran tidak dimasukkan ke Git. Arsip lokal lama dipertahankan di `dist/archive/`. `.gitignore` mengecualikan build, ZIP, log, cache, dependensi lokal, dan kredensial; `.gitattributes` menyeragamkan akhir baris file sumber. File `.env.example` tetap boleh dilacak. Penghapusan arsip dari indeks Git tidak menulis ulang riwayat commit lama.
+Jalankan `python tools/build-release.py`; upload `dist/utm-traffic-recorder.zip` atau ZIP versi di `dist/2.6.18/`. Arsip keluaran tidak dimasukkan ke Git. Arsip lokal lama dipertahankan di `dist/archive/`. `.gitignore` mengecualikan build, ZIP, log, cache, dependensi lokal, dan kredensial; `.gitattributes` menyeragamkan akhir baris file sumber. File `.env.example` tetap boleh dilacak. Penghapusan arsip dari indeks Git tidak menulis ulang riwayat commit lama.
+
+## Catatan pengembangan berikutnya
+
+- **Timeout sesi 30 menit (belum diterapkan):** saat ini ID sesi mengikuti `sessionStorage`, tanpa pemeriksaan waktu aktivitas terakhir. Browser mobile dapat mempertahankan atau memulihkan tab sehingga pengunjung yang kembali setelah berjam-jam atau keesokan hari masih memakai ID sesi lama. Tambahkan pencatatan aktivitas terakhir dan buat ID sesi baru setelah tidak ada aktivitas selama 30 menit; ID browser tetap sama. Periksa kedaluwarsa saat halaman dimuat, tab kembali aktif, dan sebelum aktivitas dicatat, termasuk klik WA, agar tidak bergantung pada refresh atau timer yang bisa ditunda browser. Pastikan event dan format pesan WA memakai ID sesi terbaru. Sesi yang kedaluwarsa tidak menghapus riwayat di database. Definisi aktivitas yang memperpanjang sesi perlu ditetapkan saat implementasi.
+- **Pergantian sumber/UTM:** pertimbangkan opsi membuat sesi baru ketika sumber/campaign berubah. Saat ini perubahan UTM memperbarui nilainya tanpa mengganti ID sesi; aturan ini perlu diputuskan terpisah dari timeout.
 
 ## Penulis dan lisensi
 

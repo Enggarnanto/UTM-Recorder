@@ -145,9 +145,12 @@
 .utr-detail-table { min-width: 1150px; }
 .utr-detail-table th,
 .utr-detail-table td { min-width: 95px; overflow-wrap: anywhere; }
+.utr-detail-table th { white-space: nowrap; }
 .utr-detail-table th:first-child,
 .utr-detail-table td:first-child { min-width: 145px; }
 .utr-detail-table td code { display: inline-block; max-width: 100%; font-size: 11px; white-space: nowrap; }
+.utr-traffic-status { display: inline-block; justify-self: start; padding: 3px 8px; border: 1px solid #cbd5e1; border-radius: 4px; background: #f1f5f9; color: #334155; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.utr-traffic-status-lead { border-color: #86b89b; background: #ecfdf3; color: #166534; }
 
 /* Keep dense click reports readable without stretching short columns. */
 .utr-recent-click-table,

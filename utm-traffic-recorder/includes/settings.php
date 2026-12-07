@@ -97,7 +97,7 @@ function utr_render_feature_settings() {
 				<section class="utr-panel utr-settings-panel" aria-labelledby="utr-clean-url-heading">
 					<h2 id="utr-clean-url-heading">Clean URL</h2>
 					<label class="utr-switch-row"><input type="checkbox" name="hide_utm_url" value="1" <?php checked( get_option( 'utr_hide_utm_url', 0 ) ); ?>><span><strong>Sembunyikan UTM dari address bar</strong><small>Parameter UTM yang didukung, termasuk utm_matchtype/utm_match_type, dibersihkan segera saat halaman dibuka. Parameter lain tetap ada; UTM tetap dapat dicatat.</small></span></label>
-					<p class="utr-setting-note">Tautan kampanye yang dibagikan tetap harus memuat UTM. Pengaturan ini juga tampil di UTM Manager.</p>
+					<p class="utr-setting-note">Tautan kampanye yang dibagikan tetap harus memuat UTM. Pengaturan ini juga tampil di Traffic Web.</p>
 				</section>
 			</div>
 			<div class="utr-settings-actions"><button class="button button-primary" type="submit">Simpan pengaturan</button></div>

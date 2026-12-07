@@ -27,6 +27,7 @@ jobs:
         run: |
           find utm-traffic-recorder integrations/webhook -name '*.php' -print0 | xargs -0 -n1 php -l
           php tests/php-admin-smoke.php
+          php tests/php-traffic-status-smoke.php
           php tests/php-sheets-smoke.php
           php tests/php-webhook-smoke.php
           php tests/php-receiver-storage-smoke.php

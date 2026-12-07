@@ -1,6 +1,6 @@
 # Panduan UTM Traffic Recorder
 
-**Versi plugin:** 2.6.17
+**Versi plugin:** 2.6.18
 
 Tampilan dashboard dan CTA mengambang memakai Deep Navy, Electric Blue, dan aksen Electric Lime. Heading menggunakan Sora dan teks menggunakan Plus Jakarta Sans, dengan font sistem sebagai cadangan bila Google Fonts tidak tersedia. Warna akun WhatsApp yang sudah diatur sendiri tetap dipertahankan; warna bawaan akun baru adalah Electric Blue.
 
@@ -11,6 +11,8 @@ Di **CTA WA → Tombol mengambang & tautan WhatsApp → Tampilan tombol floating
 Plugin ini mencatat kunjungan website, parameter UTM, dan klik WhatsApp. Laporannya tersedia di dashboard WordPress. Anda juga bisa membuat satu tombol WhatsApp mengambang yang menampilkan beberapa admin.
 
 ## Mulai cepat
+
+Pada tabel detail **Traffic Web**, kolom **Keterangan** diisi otomatis dan tidak bisa diedit: **Leads** jika ID sesi lengkap memiliki catatan pada Dashboard Klik WA yang masih tersimpan, atau **Traffic** jika tidak ada. Pencocokan mencakup riwayat klik di luar periode filter kunjungan. Semua baris kunjungan dengan ID sesi yang sama mendapat status yang sama setelah halaman dimuat ulang. Leads di sini menandakan klik WA, bukan konfirmasi pesan dikirim atau lead terverifikasi. Jika riwayat klik dihapus atau melewati retensi, status mengikuti data yang masih tersedia. Kolom ini hanya ditampilkan pada tabel detail; format CSV dan sinkronisasi tetap sama.
 
 Pada **CTA WA → Format sumber dalam pesan WA**, aktifkan **Tambahkan URL halaman jika hanya ada satu UTM** untuk menambahkan baris `Halaman: https://example.com/halaman/` setelah sumber pesan. Opsi ini nonaktif secara bawaan. URL halaman tidak membawa query parameter atau fragmen; situs yang menentukan halaman melalui query dapat kehilangan detail halaman tersebut.
 
@@ -25,7 +27,7 @@ Jumlah dihitung dari enam UTM yang dikenali dan bernilai tidak kosong, sebelum c
    https://example.com/halaman/?utm_source=GADS&utm_medium=CPC&utm_campaign=PROMO_A&utm_content=GRUP_A&utm_term=KURSUS
    ```
 
-5. Periksa hasilnya di **Dashboard Trafik & UTM** dan **UTM Manager**. Klik tombol WhatsApp untuk menguji pesan dan **Dashboard Chat WA**.
+5. Periksa hasilnya di **Overview** dan **Traffic Web**. Klik tombol WhatsApp untuk menguji pesan dan **Whatsapp Tracker**.
 
 Pengujian sebaiknya dilakukan di jendela privat. Kunjungan dan klik dari pengguna yang sedang login ke WordPress tidak masuk laporan.
 
@@ -67,9 +69,9 @@ Jadwal WP-Cron bergantung pada aktivitas website; gunakan cron hosting untuk jad
 
 | Menu | Kegunaan |
 | --- | --- |
-| **Dashboard Trafik & UTM** | Melihat ID browser unik, sesi unik, tampilan halaman, kunjungan ber-UTM, klik WA, sumber UTM teratas, dan klik WA terbaru. |
-| **Dashboard Chat WA** | Melihat jumlah klik, sesi yang mengklik, akun atau nomor teratas, serta rincian UTM tiap klik. |
-| **UTM Manager** | Melihat ID browser dan jumlah sesinya, lima peringkat UTM, detail kunjungan, filter, ekspor CSV, serta toggle Clean URL. |
+| **Overview** | Melihat ID browser unik, sesi unik, tampilan halaman, kunjungan ber-UTM, klik WA, sumber UTM teratas, dan klik WA terbaru. |
+| **Whatsapp Tracker** | Melihat jumlah klik, sesi yang mengklik, akun atau nomor teratas, serta rincian UTM tiap klik. |
+| **Traffic Web** | Melihat ID browser dan jumlah sesinya, lima peringkat UTM, detail kunjungan, filter, ekspor CSV, serta toggle Clean URL. |
 | **CTA WA** | Mengelola akun admin, avatar, pesan, jadwal, halaman penayangan, urutan akun, shortcode, tombol mengambang, serta seluruh format sumber pesan WA. |
 | **Sidebar editor Post / Page → Shortcode WA** | Menyalin shortcode akun untuk konten Post, Page, atau SEO Writer. |
 | **Settings** | Memilih kolom UTM yang dicatat dalam laporan kunjungan dan klik WA, pelacakan tautan WA yang sudah ada, dan Clean URL. |
@@ -98,7 +100,7 @@ Saat pengunjung membuka tautan dengan UTM baru, plugin mengganti **seluruh set U
 | `sessionStorage`, kunci `utr_session_v2` | ID sesi tab, halaman pertama, domain dan URL perujuk bila diberikan browser, serta semua UTM pada sesi aktif. | Sesi tab baru mendapat ID sesi baru. UTM baru dalam tab memperbarui UTM sesi. |
 | Database WordPress | Riwayat kunjungan dan klik WA beserta ID browser, ID sesi, dan UTM saat peristiwa terjadi. | Setiap kunjungan atau klik yang berhasil dicatat menambah baris laporan. |
 
-Satu ID browser bisa memiliki **beberapa ID sesi**. Di **UTM Manager → ID browser & sesi**, klik sebuah ID untuk memfilter rincian kunjungannya. Data sebelum versi 1.9.0 belum memiliki ID browser.
+Satu ID browser bisa memiliki **beberapa ID sesi**. Di **Traffic Web → ID browser & sesi**, klik sebuah ID untuk memfilter rincian kunjungannya. Data sebelum versi 1.9.0 belum memiliki ID browser.
 
 Tabel **ID browser & sesi** menampilkan 5 baris secara bawaan. Isi **Jumlah baris** dengan angka 1–500 lalu klik **Tampilkan** untuk melihat lebih banyak atau lebih sedikit. Klik judul kolom untuk mengurutkan baris yang terlihat. Tabel lain juga dapat diurutkan melalui judul kolom; di layar kecil gunakan pilihan urut di atas tabel. Pada tabel yang memiliki pagination, pengurutan berlaku untuk halaman yang sedang dibuka. Di tabel akun WA, pengurutan kolom hanya untuk melihat data; kembali ke urutan awal sebelum menggeser prioritas akun.
 
@@ -130,7 +132,7 @@ saya ingin bertanya tentang program ini.
 Sumber: GADS+a1b2c3d4
 ```
 
-Format bawaan memakai `utm_source` dan delapan karakter awal ID sesi, sama seperti kolom **Sesi** di UTM Manager. Saat tidak ada UTM sama sekali, pengaturan bawaan memakai URL halaman sebagai sumber:
+Format bawaan memakai `utm_source` dan delapan karakter awal ID sesi, sama seperti kolom **Sesi** di Traffic Web. Saat tidak ada UTM sama sekali, pengaturan bawaan memakai URL halaman sebagai sumber:
 
 ```text
 Halo,
@@ -197,13 +199,13 @@ https://wa.me/62XXXXXXXXXX
 Ada **dua pengaturan terpisah**:
 
 - Di **CTA WA**, aktifkan **Tambahkan sumber ke tautan WA yang sudah ada** bila pesan pada tautan tersebut perlu ditambah `Sumber:`. Nomor tujuan dan pesan yang sudah terisi tetap digunakan.
-- Di **Settings**, aktifkan **Catat klik tautan WhatsApp yang sudah ada** bila kliknya perlu masuk ke Dashboard Chat WA. Mematikan pilihan ini tidak mematikan pencatatan klik tombol akun dan shortcode buatan plugin.
+- Di **Settings**, aktifkan **Catat klik tautan WhatsApp yang sudah ada** bila kliknya perlu masuk ke Whatsapp Tracker. Mematikan pilihan ini tidak mematikan pencatatan klik tombol akun dan shortcode buatan plugin.
 
 Keduanya dapat diaktifkan atau dimatikan sendiri-sendiri. Jika tautan lama sudah memiliki parameter `text`, plugin mempertahankan pesan itu lalu menambahkan sumber setelahnya. Jika belum ada pesan, plugin memakai pesan akun yang nomornya cocok atau pesan default.
 
 ## Clean URL di address bar
 
-Aktifkan **Clean URL** di **Settings** atau **UTM Manager**. Skrip di bagian head halaman segera menghapus parameter UTM yang didukung, termasuk `utm_matchtype`, `utm_match_type`, dan variasi huruf besar/kecil, dari URL yang terlihat di address bar. Parameter URL lain dan bagian `#` tetap dipertahankan.
+Aktifkan **Clean URL** di **Settings** atau **Traffic Web**. Skrip di bagian head halaman segera menghapus parameter UTM yang didukung, termasuk `utm_matchtype`, `utm_match_type`, dan variasi huruf besar/kecil, dari URL yang terlihat di address bar. Parameter URL lain dan bagian `#` tetap dipertahankan.
 
 Contoh:
 
@@ -218,21 +220,21 @@ UTM dari tautan awal ditangkap sebelum URL dibersihkan, lalu dipakai untuk penca
 
 - **Sesi unik** dihitung dari ID sesi. Satu ID browser bisa menghasilkan beberapa sesi.
 - **Tampilan halaman** menghitung halaman yang dibuka, sehingga satu sesi dapat memiliki beberapa tampilan halaman.
-- **Top Source/Medium/Campaign/Content/Terms** di UTM Manager menghitung sesi unik sesuai filter tanggal dan sumber.
-- **Top Akun/Nomor** di Dashboard Chat WA diurutkan berdasarkan sesi unik yang mengklik.
-- UTM Manager dan Dashboard Chat WA menyediakan periode cepat **Hari ini**, **7 hari**, **12 hari**, **1 bulan** (30 hari), dan **3 bulan** (90 hari). Hari ini termasuk dalam setiap periode; filter sumber, ID browser (UTM Manager), dan akun (Chat WA) tetap dipertahankan.
-- Filter di UTM Manager dapat dibatasi menurut tanggal, `utm_source`, dan ID browser. Klik **Ekspor CSV** untuk mengunduh baris sesuai filter. Waktu dalam CSV memakai UTC; tampilan dashboard memakai zona waktu WordPress.
+- **Top Source/Medium/Campaign/Content/Terms** di Traffic Web menghitung sesi unik sesuai filter tanggal dan sumber.
+- **Top Akun/Nomor** di Whatsapp Tracker diurutkan berdasarkan sesi unik yang mengklik.
+- Traffic Web dan Whatsapp Tracker menyediakan periode cepat **Hari ini**, **7 hari**, **12 hari**, **1 bulan** (30 hari), dan **3 bulan** (90 hari). Hari ini termasuk dalam setiap periode; filter sumber, ID browser (Traffic Web), dan akun (Chat WA) tetap dipertahankan.
+- Filter di Traffic Web dapat dibatasi menurut tanggal, `utm_source`, dan ID browser. Klik **Ekspor CSV** untuk mengunduh baris sesuai filter. Waktu dalam CSV memakai UTC; tampilan dashboard memakai zona waktu WordPress.
 - Kolom **URL perujuk** menampilkan URL lengkap bila browser memberikannya. Kebijakan perujuk situs asal dapat membatasi nilainya menjadi domain saja atau kosong. Baris sebelum versi 2.1.0 tetap menampilkan domain yang sebelumnya tercatat; URL lengkapnya tidak dapat dipulihkan. CSV menyertakan domain dan URL perujuk sebagai kolom terpisah.
-- Kolom **Match Type** memuat nilai dari `utm_match_type` atau `utm_matchtype`. Dashboard Chat WA juga menampilkan ID sesi agar kode pada pesan dapat dicocokkan dengan klik dan kunjungan.
+- Kolom **Match Type** memuat nilai dari `utm_match_type` atau `utm_matchtype`. Whatsapp Tracker juga menampilkan ID sesi agar kode pada pesan dapat dicocokkan dengan klik dan kunjungan.
 
 Jika ingin melihat beberapa sesi dari satu browser, pilih ID di bagian **ID browser & sesi**, lalu periksa kolom **Sesi** pada tabel detail. ID pada tabel detail ditampilkan singkat; arahkan kursor ke ID untuk melihat nilainya lengkap.
 
 ## Memeriksa instalasi
 
 1. Keluar dari akun WordPress atau buka jendela privat.
-2. Buka halaman dengan tautan UTM contoh di atas. Pastikan kunjungan muncul di Dashboard Trafik & UTM dan detail UTM Manager.
+2. Buka halaman dengan tautan UTM contoh di atas. Pastikan kunjungan muncul di Overview dan detail Traffic Web.
 3. Buka tautan kedua dalam tab yang sama dengan `?utm_source=EMAIL`. Pastikan kunjungan baru memakai `EMAIL` dan parameter UTM lain yang tidak ada menjadi kosong.
-4. Klik tombol WA. Periksa teks `Sumber:` sebelum mengirim pesan dan pastikan kliknya muncul di Dashboard Chat WA.
+4. Klik tombol WA. Periksa teks `Sumber:` sebelum mengirim pesan dan pastikan kliknya muncul di Whatsapp Tracker.
 5. Bila Clean URL aktif, pastikan UTM hilang dari address bar sementara parameter lain tetap ada.
 
 Jika data belum tampil, periksa pilihan UTM di Settings, JavaScript, WordPress REST API, plugin cache, serta pemblokir privasi browser. Halaman yang dilihat saat login sebagai admin tidak dicatat. Sesudah mengganti pengaturan, bersihkan cache halaman atau CDN bila situs Anda memakainya agar pengunjung menerima konfigurasi terbaru.

@@ -1,4 +1,14 @@
-# UTM Traffic Recorder 2.6.17
+# UTM Traffic Recorder 2.6.18
+
+- Ubah nama menu dan judul halaman menjadi Overview, Traffic Web, dan Whatsapp Tracker. URL halaman admin tetap kompatibel dengan tautan sebelumnya.
+- Tambahkan kolom Keterangan otomatis pada tabel detail Traffic Web: Leads jika ID sesi lengkap memiliki riwayat klik WA yang masih tersimpan, atau Traffic jika tidak ada. Status tidak bisa diedit dan diperbarui saat halaman dimuat ulang.
+- Pencocokan mencakup riwayat klik di luar periode filter kunjungan. Leads menandakan klik WA, bukan konfirmasi pesan terkirim. Semua pageview dengan ID sesi sama mendapat status sama.
+- Tambahkan pengujian pencocokan sesi, klik duplikat, status tanpa kontrol edit, dan sorting desktop/mobile. Format CSV dan payload sinkronisasi tidak berubah.
+- Catat rencana timeout sesi 30 menit di README. Timeout belum diterapkan pada rilis ini.
+
+Gunakan asset `utm-traffic-recorder.zip` untuk pembaruan WordPress. Tidak ada perubahan receiver Google Sheets/Webhook yang perlu dipasang.
+
+## Previous release: 2.6.17
 
 - Tambahkan pengaturan CTA WA untuk menampilkan URL halaman ketika tepat satu UTM terisi. Opsi nonaktif secara bawaan.
 - Baris `Halaman` ditambahkan terpisah setelah format sumber. URL tidak membawa query parameter atau fragmen.
