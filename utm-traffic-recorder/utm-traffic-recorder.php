@@ -2,7 +2,7 @@
 /**
  * Plugin Name: UTM Traffic Recorder
  * Description: Records pageviews and UTM parameters, with a private WordPress admin report and CSV export.
- * Version: 2.6.20
+ * Version: 2.6.21
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Plugin URI: https://www.mtalkblog.com
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UTR_VERSION', '2.6.20' );
+define( 'UTR_VERSION', '2.6.21' );
 define( 'UTR_FILE', __FILE__ );
 require_once __DIR__ . '/includes/activity-log.php';
 require_once __DIR__ . '/includes/report-charts.php';
@@ -333,6 +333,7 @@ function utr_enqueue_admin_style( $hook ) {
 	}
 	if ( false !== strpos( $hook, 'utm-traffic-recorder' ) || false !== strpos( $hook, 'utr-utm-manager' ) || false !== strpos( $hook, 'utr-whatsapp' ) || false !== strpos( $hook, 'utr-wa-dashboard' ) ) {
 		wp_enqueue_script( 'utr-admin-tables', plugins_url( 'assets/admin-tables.js', __FILE__ ), array(), UTR_VERSION, true );
+		wp_enqueue_script( 'utr-report-charts', plugins_url( 'assets/report-charts.js', __FILE__ ), array(), UTR_VERSION, true );
 	}
 }
 add_action( 'admin_enqueue_scripts', 'utr_enqueue_admin_style' );
@@ -497,8 +498,10 @@ function utr_render_admin() {
 			</form>
 		</section>
 
-		<?php utr_render_report_chart( 'Traffic Web', $table, $where, $filters, 'pageview' ); ?>
-		<?php utr_render_report_chart( 'WhatsApp Tracker', $click_table, $where, $filters, 'klik' ); ?>
+		<div class="utr-overview-charts">
+			<?php utr_render_report_chart( 'Traffic Web', $table, $where, $filters, 'pageview' ); ?>
+			<?php utr_render_report_chart( 'WhatsApp Tracker', $click_table, $where, $filters, 'klik' ); ?>
+		</div>
 		<section class="utr-stats" aria-label="Ringkasan trafik">
 			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-id" aria-hidden="true"></span><span class="utr-stat-label">ID browser unik</span><strong><?php echo esc_html( number_format_i18n( $visitors ) ); ?></strong><small>Satu ID dapat memiliki beberapa sesi</small></div>
 			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-groups" aria-hidden="true"></span><span class="utr-stat-label">Total sesi unik</span><strong><?php echo esc_html( number_format_i18n( $sessions ) ); ?></strong><small>Setiap tab browser dihitung satu sesi</small></div>

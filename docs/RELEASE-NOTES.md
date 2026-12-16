@@ -1,4 +1,13 @@
-# UTM Traffic Recorder 2.6.20
+# UTM Traffic Recorder 2.6.21
+
+- Susun grafik Traffic Web dan WhatsApp berdampingan di Overview; pada layar kecil kartu tersusun ke bawah.
+- Tambahkan checkbox independen pada setiap grafik untuk menampilkan atau menyembunyikan Tanpa UTM, UTM sesi unik, dan UTM browser unik.
+- Tampilkan angka pada setiap titik grafik. Angka mengikuti pilihan metrik, sementara tabel lengkap dan filter tanggal tetap tersedia.
+- Tambahkan pengujian kontrol metrik, pilihan kosong, dan label angka.
+
+Gunakan `utm-traffic-recorder.zip` untuk update WordPress. Receiver Sheets dan Webhook tidak perlu diperbarui. Perbaikan risiko keamanan tracking publik yang tercatat pada audit belum termasuk rilis ini.
+
+## Previous release: 2.6.20
 
 - Tambahkan grafik Traffic Web dan WhatsApp pada Overview serta grafik pada WhatsApp Tracker. Grafik mengikuti rentang tanggal dan filter halaman.
 - Tampilkan pageview/klik tanpa UTM, sesi unik dengan UTM, dan browser unik dengan UTM per interval, menggunakan zona waktu WordPress. Tersedia tabel angka dan kondisi tanpa data.

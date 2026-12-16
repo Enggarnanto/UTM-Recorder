@@ -23,6 +23,7 @@ $long = utr_chart_data( 'wp_clicks', 'WHERE 1=1', array( '2025-01-01', '2026-12-
 check( count( $long ) <= 90, 'Excessive chart intervals' );
 ob_start(); utr_render_report_chart( 'WhatsApp Tracker', 'wp_clicks', 'WHERE 1=1', $filters, 'klik' ); $html = ob_get_clean();
 check( strpos( $html, '<svg' ) !== false && strpos( $html, '<details>' ) !== false && strpos( $html, '2026-12-16' ) !== false, 'Chart or accessible table missing' );
+check( substr_count( $html, 'class="utr-chart-value"' ) === 6, 'Each metric point must display a number' );
 $wpdb->rows = array();
 ob_start(); utr_render_report_chart( 'Traffic Web', 'wp_traffic', 'WHERE 1=1', $filters, 'pageview' ); $empty = ob_get_clean();
 check( strpos( $empty, 'Belum ada data sesuai filter.' ) !== false, 'Empty state missing' );

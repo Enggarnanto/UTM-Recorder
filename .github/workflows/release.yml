@@ -36,6 +36,7 @@ jobs:
           php tests/php-utm-filters-smoke.php
           php tests/php-report-charts-smoke.php
           node tests/sheets-receiver-smoke.cjs
+          node tests/report-chart-controls.cjs
           python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Build portable packages
         run: python3 tools/build-release.py

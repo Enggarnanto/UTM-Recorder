@@ -39,17 +39,21 @@ function utr_render_report_chart( $title, $table, $where, $filters, $unit ) {
 		<h2 id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $title ); ?></h2>
 		<p><?php echo esc_html( $filters[0] . ' sampai ' . $filters[1] . ' · ' . wp_timezone_string() ); ?>. Mengikuti filter halaman.</p>
 		<p>Tanpa UTM mencakup direct, referral, dan sumber lain tanpa parameter UTM. Sesi dan browser dihitung unik per interval, sehingga jumlah antarinterval bukan total unik periode.</p>
-		<ul class="utr-chart-legend"><?php foreach ( $metrics as $key => $label ) : ?><li><span style="background:<?php echo esc_attr( $colors[ $key ] ); ?>"></span><?php echo esc_html( $label ); ?></li><?php endforeach; ?></ul>
+		<fieldset class="utr-chart-options"><legend>Tampilkan grafik</legend><div class="utr-chart-legend"><?php foreach ( $metrics as $key => $label ) : ?><label><input type="checkbox" class="utr-chart-toggle" data-metric="<?php echo esc_attr( $key ); ?>" checked><span style="background:<?php echo esc_attr( $colors[ $key ] ); ?>"></span><?php echo esc_html( $label ); ?></label><?php endforeach; ?></div></fieldset>
+		<p class="utr-chart-selection-empty" role="status" hidden>Pilih minimal satu metrik untuk menampilkan grafik.</p>
 		<div class="utr-chart-scroll" tabindex="0" role="region" aria-label="<?php echo esc_attr( 'Grafik ' . $title ); ?>">
 		<svg class="utr-report-svg" viewBox="0 0 960 260" role="img" aria-label="<?php echo esc_attr( $title . '. Angka lengkap tersedia pada tabel di bawah grafik.' ); ?>">
 		<?php for ( $tick = 0; $tick <= 4; ++$tick ) : $y = 215 - $tick * 47.5; ?>
 			<line x1="50" y1="<?php echo esc_attr( $y ); ?>" x2="935" y2="<?php echo esc_attr( $y ); ?>" stroke="#d9e1ec"/><text x="42" y="<?php echo esc_attr( $y + 4 ); ?>" text-anchor="end" font-size="12"><?php echo esc_html( round( $max * $tick / 4, 1 ) ); ?></text>
 		<?php endfor; ?>
 		<?php foreach ( $metrics as $key => $label ) : $points = array(); $index = 0; ?>
+			<g data-chart-series="<?php echo esc_attr( $key ); ?>">
 			<?php foreach ( $data as $row ) : $x = 65 + $index * 855 / max( 1, count( $data ) - 1 ); $y = 215 - 190 * $row[ $key ] / $max; $points[] = $x . ',' . $y; ?>
 			<circle cx="<?php echo esc_attr( $x ); ?>" cy="<?php echo esc_attr( $y ); ?>" r="3" fill="<?php echo esc_attr( $colors[ $key ] ); ?>"><title><?php echo esc_html( $row['label'] . ' | ' . $label . ': ' . $row[ $key ] ); ?></title></circle>
+			<text class="utr-chart-value" x="<?php echo esc_attr( $x ); ?>" y="<?php echo esc_attr( $y + ( 'sessions' === $key ? 16 : ( 'browsers' === $key ? 30 : -9 ) ) ); ?>" text-anchor="middle" fill="<?php echo esc_attr( $colors[ $key ] ); ?>"><?php echo esc_html( number_format_i18n( $row[ $key ] ) ); ?></text>
 			<?php ++$index; endforeach; ?>
 			<polyline points="<?php echo esc_attr( implode( ' ', $points ) ); ?>" fill="none" stroke="<?php echo esc_attr( $colors[ $key ] ); ?>" stroke-width="2" <?php if ( 'browsers' === $key ) : ?>stroke-dasharray="5 4"<?php endif; ?>/>
+			</g>
 		<?php endforeach; ?>
 		<?php $index = 0; foreach ( $data as $row ) : if ( 0 === $index % max( 1, (int) ceil( count( $data ) / 6 ) ) || $index === count( $data ) - 1 ) : ?>
 		<text x="<?php echo esc_attr( 65 + $index * 855 / max( 1, count( $data ) - 1 ) ); ?>" y="245" text-anchor="middle" font-size="11"><?php echo esc_html( substr( $row['label'], 0, 10 ) ); ?></text>
