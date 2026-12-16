@@ -1,4 +1,10 @@
-# UTM Traffic Recorder 2.6.21
+# UTM Traffic Recorder 2.6.22
+
+- Batasi lebar grafik agar tampilan WhatsApp Tracker tidak membesar berlebihan pada desktop.
+- Tahan overflow di dalam kartu. Pada layar kecil grafik bisa digeser horizontal tanpa melebarkan halaman; label angka dan checkbox tetap tersedia.
+- Verifikasi ukuran grafik menggunakan Chrome headless pada desktop dan viewport 390px. Tidak ada perubahan receiver atau pengamanan endpoint tracking pada rilis ini.
+
+## Previous release: 2.6.21
 
 - Susun grafik Traffic Web dan WhatsApp berdampingan di Overview; pada layar kecil kartu tersusun ke bawah.
 - Tambahkan checkbox independen pada setiap grafik untuk menampilkan atau menyembunyikan Tanpa UTM, UTM sesi unik, dan UTM browser unik.

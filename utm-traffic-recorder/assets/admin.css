@@ -121,7 +121,7 @@
 .utr-top-filter { display: flex; justify-content: space-between; gap: 9px; width: 100%; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .utr-top-filter:hover, .utr-top-filter:active { color: #1d4ed8; }
 .utr-top-filter:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }
-.utr-report-chart { padding: 20px; margin-bottom: 18px; }
+.utr-report-chart { padding: 20px; margin-bottom: 18px; min-width: 0; max-width: 100%; box-sizing: border-box; }
 .utr-report-chart > p { color: #526276; }
 .utr-chart-legend { display: flex; flex-wrap: wrap; gap: 18px; }
 .utr-chart-legend label { display: flex; align-items: center; gap: 7px; cursor: pointer; min-height: 32px; }
@@ -132,9 +132,9 @@
 .utr-overview-charts > .utr-report-chart { min-width: 0; }
 @media (max-width: 1100px) { .utr-overview-charts { grid-template-columns: 1fr; } }
 .utr-chart-legend span { width: 12px; height: 12px; display: inline-block; }
-.utr-chart-scroll { overflow-x: auto; }
+.utr-chart-scroll { overflow-x: auto; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; }
 .utr-chart-scroll:focus-visible { outline: 2px solid #1d4ed8; }
-.utr-report-svg { width: 100%; min-width: 480px; height: auto; display: block; fill: #34465d; }
+.utr-report-svg { width: 100%; min-width: 640px; max-width: 1100px; height: auto; display: block; margin-inline: auto; fill: #34465d; }
 .utr-chart-value { font-size: 12px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
 .utr-report-chart summary { cursor: pointer; padding: 10px 0; text-decoration: underline; }
 .utr-report-chart summary:focus-visible { outline: 2px solid #1d4ed8; }

@@ -3,11 +3,14 @@ Contributors: galih
 Tags: utm, analytics, traffic, campaign, tracking
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 2.6.21
+Stable tag: 2.6.22
 License: GPLv2 or later
 
 Records pageviews, UTM parameters, and WhatsApp CTA clicks in your WordPress database.
 Panduan penggunaan lengkap berbahasa Indonesia tersedia di DOKUMENTASI.md dalam paket plugin.
+
+== Responsive chart sizing ==
+Version 2.6.22 caps chart width at 1100px so standalone WhatsApp charts do not scale excessively on wide screens. Chart cards constrain overflow; small screens scroll the plot inside the card, preserving readable labels and page width.
 
 == Chart layout and metric selection ==
 Version 2.6.21 places Overview charts side by side on wide screens and stacks them on smaller screens. Each chart has independent checkboxes to show or hide untagged events, UTM sessions and UTM browsers. All metrics are initially visible; changing visibility does not change data or table totals. Date filters remain available.
