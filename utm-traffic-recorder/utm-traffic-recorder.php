@@ -2,7 +2,7 @@
 /**
  * Plugin Name: UTM Traffic Recorder
  * Description: Records pageviews and UTM parameters, with a private WordPress admin report and CSV export.
- * Version: 2.6.18
+ * Version: 2.6.20
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Plugin URI: https://www.mtalkblog.com
@@ -17,9 +17,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UTR_VERSION', '2.6.18' );
+define( 'UTR_VERSION', '2.6.20' );
 define( 'UTR_FILE', __FILE__ );
 require_once __DIR__ . '/includes/activity-log.php';
+require_once __DIR__ . '/includes/report-charts.php';
 require_once __DIR__ . '/includes/wa-core.php';
 require_once __DIR__ . '/includes/wa-admin.php';
 require_once __DIR__ . '/includes/settings.php';
@@ -374,7 +375,15 @@ function utr_filters() {
 	if ( $from > $to ) {
 		list( $from, $to ) = array( $to, $from );
 	}
-	return array( $from, $to, $source, $visitor_id );
+	$filters = array( $from, $to, $source, $visitor_id );
+	foreach ( array( 'campaign', 'term', 'medium', 'content' ) as $parameter ) {
+		$filters[] = isset( $_GET[ $parameter ] ) && is_string( $_GET[ $parameter ] ) ? utr_clean_value( wp_unslash( $_GET[ $parameter ] ) ) : '';
+	}
+	return $filters;
+}
+
+function utr_filter_args( $filters ) {
+	return array_combine( array( 'from', 'to', 'source', 'visitor_id', 'campaign', 'term', 'medium', 'content' ), array_pad( $filters, 8, '' ) );
 }
 
 function utr_where( $filters ) {
@@ -388,6 +397,11 @@ function utr_where( $filters ) {
 	}
 	if ( '' !== $visitor_id ) {
 		$where .= $wpdb->prepare( ' AND visitor_id = %s', $visitor_id );
+	}
+	foreach ( array( 4 => 'utm_campaign', 5 => 'utm_term', 6 => 'utm_medium', 7 => 'utm_content' ) as $index => $column ) {
+		if ( isset( $filters[ $index ] ) && '' !== $filters[ $index ] ) {
+			$where .= $wpdb->prepare( " AND {$column} = %s", $filters[ $index ] );
+		}
 	}
 	return $where;
 }
@@ -483,6 +497,8 @@ function utr_render_admin() {
 			</form>
 		</section>
 
+		<?php utr_render_report_chart( 'Traffic Web', $table, $where, $filters, 'pageview' ); ?>
+		<?php utr_render_report_chart( 'WhatsApp Tracker', $click_table, $where, $filters, 'klik' ); ?>
 		<section class="utr-stats" aria-label="Ringkasan trafik">
 			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-id" aria-hidden="true"></span><span class="utr-stat-label">ID browser unik</span><strong><?php echo esc_html( number_format_i18n( $visitors ) ); ?></strong><small>Satu ID dapat memiliki beberapa sesi</small></div>
 			<div class="utr-stat"><span class="utr-stat-icon dashicons dashicons-groups" aria-hidden="true"></span><span class="utr-stat-label">Total sesi unik</span><strong><?php echo esc_html( number_format_i18n( $sessions ) ); ?></strong><small>Setiap tab browser dihitung satu sesi</small></div>
@@ -551,7 +567,7 @@ function utr_render_utm_manager() {
 	$rows = utr_query_rows( $filters, 50, ( $page - 1 ) * 50 );
 	$lead_sessions = array_fill_keys( utr_lead_session_ids( $rows ), true );
 	$base = admin_url( 'admin.php?page=utr-utm-manager' );
-	$filter_args = array( 'from' => $filters[0], 'to' => $filters[1], 'source' => $filters[2], 'visitor_id' => $filters[3] );
+	$filter_args = utr_filter_args( $filters );
 	$export = wp_nonce_url( add_query_arg( $filter_args, admin_url( 'admin-post.php?action=utr_export' ) ), 'utr_export' );
 	$browser_limit = isset( $_GET['browser_limit'] ) ? min( 500, max( 1, absint( $_GET['browser_limit'] ) ) ) : 5;
 	$filter_args['browser_limit'] = $browser_limit;
@@ -583,10 +599,13 @@ function utr_render_utm_manager() {
 		</section>
 		<section class="utr-panel utr-filter-panel" aria-labelledby="utr-manager-filter-heading">
 			<div class="utr-panel-heading"><h2 id="utr-manager-filter-heading">Filter data</h2><span>Zona waktu: <?php echo esc_html( wp_timezone_string() ); ?></span></div>
-			<?php utr_render_quick_ranges( $base, $filters, array( 'source' => $filters[2], 'visitor_id' => $filters[3], 'browser_limit' => $browser_limit ) ); ?>
+			<?php utr_render_quick_ranges( $base, $filters, $filter_args ); ?>
 			<form class="utr-filters utr-manager-filters" method="get">
 				<input type="hidden" name="page" value="utr-utm-manager">
 				<input type="hidden" name="browser_limit" value="<?php echo esc_attr( $browser_limit ); ?>">
+				<?php foreach ( array( 'campaign' => 'UTM campaign', 'term' => 'UTM term', 'medium' => 'UTM medium', 'content' => 'UTM content' ) as $parameter => $label ) : ?>
+					<?php if ( '' !== $filter_args[ $parameter ] ) : ?><label><?php echo esc_html( $label ); ?><input type="text" name="<?php echo esc_attr( $parameter ); ?>" value="<?php echo esc_attr( $filter_args[ $parameter ] ); ?>" maxlength="191"></label><?php endif; ?>
+				<?php endforeach; ?>
 				<label for="utr-manager-from">Dari tanggal<input id="utr-manager-from" type="date" name="from" value="<?php echo esc_attr( $filters[0] ); ?>" required></label>
 				<label for="utr-manager-to">Sampai tanggal<input id="utr-manager-to" type="date" name="to" value="<?php echo esc_attr( $filters[1] ); ?>" required></label>
 				<label for="utr-manager-source">UTM source<input id="utr-manager-source" type="text" name="source" value="<?php echo esc_attr( $filters[2] ); ?>" placeholder="Semua sumber" maxlength="191"></label>
@@ -596,7 +615,12 @@ function utr_render_utm_manager() {
 			</form>
 		</section>
 		<section class="utr-panel utr-table-panel" aria-labelledby="utr-browser-heading">
-			<div class="utr-panel-heading"><div><h2 id="utr-browser-heading">ID browser &amp; sesi</h2><p><?php echo esc_html( number_format_i18n( $browser_limit ) ); ?> ID browser terbaru sesuai filter. Pilih ID untuk melihat semua kunjungan dan sesinya.</p></div><form class="utr-row-limit" method="get"><input type="hidden" name="page" value="utr-utm-manager"><input type="hidden" name="from" value="<?php echo esc_attr( $filters[0] ); ?>"><input type="hidden" name="to" value="<?php echo esc_attr( $filters[1] ); ?>"><input type="hidden" name="source" value="<?php echo esc_attr( $filters[2] ); ?>"><input type="hidden" name="visitor_id" value="<?php echo esc_attr( $filters[3] ); ?>"><label for="utr-browser-limit">Jumlah baris</label><input id="utr-browser-limit" type="number" name="browser_limit" min="1" max="500" step="1" value="<?php echo esc_attr( $browser_limit ); ?>" required><button class="button button-secondary" type="submit">Tampilkan</button></form></div>
+			<div class="utr-panel-heading"><div><h2 id="utr-browser-heading">ID browser &amp; sesi</h2><p><?php echo esc_html( number_format_i18n( $browser_limit ) ); ?> ID browser terbaru sesuai filter. Pilih ID untuk melihat semua kunjungan dan sesinya.</p></div>
+				<form class="utr-row-limit" method="get"><input type="hidden" name="page" value="utr-utm-manager">
+					<?php foreach ( $filter_args as $parameter => $value ) : ?><?php if ( 'browser_limit' !== $parameter ) : ?><input type="hidden" name="<?php echo esc_attr( $parameter ); ?>" value="<?php echo esc_attr( $value ); ?>"><?php endif; ?><?php endforeach; ?>
+					<label for="utr-browser-limit">Jumlah baris</label><input id="utr-browser-limit" type="number" name="browser_limit" min="1" max="500" step="1" value="<?php echo esc_attr( $browser_limit ); ?>" required><button class="button button-secondary" type="submit">Tampilkan</button>
+				</form>
+			</div>
 			<?php if ( $browser_rows ) : ?><div class="utr-table-scroll"><table class="utr-table"><thead><tr><th>ID browser</th><th>Sesi unik</th><th>Tampilan halaman</th><th>Aktivitas terakhir</th></tr></thead><tbody>
 				<?php foreach ( $browser_rows as $browser_row ) : ?>
 					<tr><td data-label="ID browser"><a href="<?php echo esc_url( add_query_arg( array_merge( $filter_args, array( 'visitor_id' => $browser_row->visitor_id, 'paged' => false ) ), $base ) ); ?>"><code><?php echo esc_html( $browser_row->visitor_id ); ?></code></a></td><td data-label="Sesi unik"><?php echo esc_html( number_format_i18n( $browser_row->sessions ) ); ?></td><td data-label="Tampilan halaman"><?php echo esc_html( number_format_i18n( $browser_row->pageviews ) ); ?></td><td data-label="Aktivitas terakhir"><?php echo esc_html( wp_date( 'd M Y, H:i', strtotime( $browser_row->last_seen . ' UTC' ) ) ); ?></td></tr>
@@ -607,7 +631,10 @@ function utr_render_utm_manager() {
 			<?php foreach ( $top_fields as $field => $label ) : ?>
 				<div class="utr-panel utr-top-card"><h2><?php echo esc_html( $label ); ?></h2><p>Sesi unik sesuai filter</p>
 				<?php if ( $top_values[ $field ] ) : ?><ol>
-					<?php foreach ( $top_values[ $field ] as $item ) : ?><li><span title="<?php echo esc_attr( $item->value ); ?>"><?php echo esc_html( $item->value ); ?></span><strong><?php echo esc_html( number_format_i18n( $item->sessions ) ); ?></strong></li><?php endforeach; ?>
+					<?php foreach ( $top_values[ $field ] as $item ) : ?>
+					<?php $parameter = substr( $field, 4 ); $top_url = add_query_arg( array_merge( $filter_args, array( $parameter => $item->value, 'paged' => false ) ), $base ); ?>
+					<li><a class="utr-top-filter" href="<?php echo esc_url( $top_url ); ?>" aria-label="<?php echo esc_attr( 'Filter ' . $label . ': ' . $item->value ); ?>"><span><?php echo esc_html( $item->value ); ?></span><strong><?php echo esc_html( number_format_i18n( $item->sessions ) ); ?></strong></a></li>
+					<?php endforeach; ?>
 				</ol><?php else : ?><p class="utr-empty">Belum ada data.</p><?php endif; ?>
 				</div>
 			<?php endforeach; ?>

@@ -3,11 +3,17 @@ Contributors: galih
 Tags: utm, analytics, traffic, campaign, tracking
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 2.6.18
+Stable tag: 2.6.20
 License: GPLv2 or later
 
 Records pageviews, UTM parameters, and WhatsApp CTA clicks in your WordPress database.
 Panduan penggunaan lengkap berbahasa Indonesia tersedia di DOKUMENTASI.md dalam paket plugin.
+
+== Overview and WhatsApp charts ==
+Version 2.6.20 adds Traffic Web and WhatsApp charts to Overview and a chart to WhatsApp Tracker. Charts follow the page date/source filters and WhatsApp account filter. Metrics: untagged pageviews/clicks, UTM sessions, and UTM browsers. Unique IDs are counted per interval. Dates use the WordPress timezone with UTC database boundaries. Empty intervals show zero. Long date ranges use up to 90 intervals. A table provides exact values.
+
+== Clickable UTM rankings ==
+Version 2.6.19 makes Top Source, Medium, Campaign, Content and Terms clickable. Each selection filters Traffic Web using the selected value while preserving dates and other active filters. Filters also apply to browser summaries, pagination and CSV export. Campaign, term, medium and content filters appear in the filter form when selected; clear a value to remove it or use Reset.
 
 == Traffic Web status and menu names ==
 Version 2.6.18 renames the report pages to Overview, Traffic Web and Whatsapp Tracker. Traffic Web detail rows display a read-only status: Leads when the full session ID appears in retained WhatsApp click history, otherwise Traffic. Status is recalculated on page load and includes clicks outside the pageview date filter. Leads indicates a WA click, not a confirmed message. CSV and sync payload formats are unchanged. Session timeout remains a future development note.

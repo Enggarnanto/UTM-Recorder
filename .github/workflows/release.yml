@@ -33,6 +33,8 @@ jobs:
           php tests/php-receiver-storage-smoke.php
           php tests/php-updater-smoke.php
           php tests/php-activity-smoke.php
+          php tests/php-utm-filters-smoke.php
+          php tests/php-report-charts-smoke.php
           node tests/sheets-receiver-smoke.cjs
           python3 -m unittest discover -s tests -p 'test_*.py'
       - name: Build portable packages

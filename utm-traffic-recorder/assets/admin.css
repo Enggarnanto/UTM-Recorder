@@ -118,6 +118,19 @@
 .utr-top-card li { display: flex; justify-content: space-between; gap: 9px; padding: 9px 0; border-top: 1px solid #edf0f4; }
 .utr-top-card li span { min-width: 0; overflow-wrap: anywhere; }
 .utr-top-card li strong { flex: none; }
+.utr-top-filter { display: flex; justify-content: space-between; gap: 9px; width: 100%; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.utr-top-filter:hover, .utr-top-filter:active { color: #1d4ed8; }
+.utr-top-filter:focus-visible { outline: 2px solid #1d4ed8; outline-offset: 3px; }
+.utr-report-chart { padding: 20px; margin-bottom: 18px; }
+.utr-report-chart > p { color: #526276; }
+.utr-chart-legend { display: flex; flex-wrap: wrap; gap: 18px; }
+.utr-chart-legend li { display: flex; align-items: center; gap: 7px; }
+.utr-chart-legend span { width: 12px; height: 12px; display: inline-block; }
+.utr-chart-scroll { overflow-x: auto; }
+.utr-chart-scroll:focus-visible { outline: 2px solid #1d4ed8; }
+.utr-report-svg { width: 100%; min-width: 600px; height: auto; display: block; fill: #34465d; }
+.utr-report-chart summary { cursor: pointer; padding: 10px 0; text-decoration: underline; }
+.utr-report-chart summary:focus-visible { outline: 2px solid #1d4ed8; }
 
 .utr-table-panel { overflow: hidden; }
 .utr-table-panel .utr-panel-heading { padding: 20px 22px 17px; }
