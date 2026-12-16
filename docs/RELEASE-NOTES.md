@@ -1,4 +1,11 @@
-# UTM Traffic Recorder 2.6.22
+# UTM Traffic Recorder 2.6.23
+
+- Sesuaikan koordinat grafik dengan lebar kartu tanpa memperbesar teks. Tinggi grafik tetap 310px dan rentang padat dapat digeser di dalam kartu.
+- Pisahkan tanggal dari angka titik nol dan rapikan pilihan metrik di ponsel.
+- Filter laporan memakai empat kolom di desktop, dua di tablet, dan satu di ponsel.
+- Verifikasi grafik 30 hari di Chrome desktop dan viewport 390px. Perubahan ini tidak mencakup mitigasi risiko endpoint tracking publik.
+
+## Previous release: 2.6.22
 
 - Batasi lebar grafik agar tampilan WhatsApp Tracker tidak membesar berlebihan pada desktop.
 - Tahan overflow di dalam kartu. Pada layar kecil grafik bisa digeser horizontal tanpa melebarkan halaman; label angka dan checkbox tetap tersedia.

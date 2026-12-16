@@ -42,7 +42,7 @@ function utr_render_report_chart( $title, $table, $where, $filters, $unit ) {
 		<fieldset class="utr-chart-options"><legend>Tampilkan grafik</legend><div class="utr-chart-legend"><?php foreach ( $metrics as $key => $label ) : ?><label><input type="checkbox" class="utr-chart-toggle" data-metric="<?php echo esc_attr( $key ); ?>" checked><span style="background:<?php echo esc_attr( $colors[ $key ] ); ?>"></span><?php echo esc_html( $label ); ?></label><?php endforeach; ?></div></fieldset>
 		<p class="utr-chart-selection-empty" role="status" hidden>Pilih minimal satu metrik untuk menampilkan grafik.</p>
 		<div class="utr-chart-scroll" tabindex="0" role="region" aria-label="<?php echo esc_attr( 'Grafik ' . $title ); ?>">
-		<svg class="utr-report-svg" viewBox="0 0 960 260" role="img" aria-label="<?php echo esc_attr( $title . '. Angka lengkap tersedia pada tabel di bawah grafik.' ); ?>">
+		<svg class="utr-report-svg" viewBox="0 0 960 310" role="img" aria-label="<?php echo esc_attr( $title . '. Angka lengkap tersedia pada tabel di bawah grafik.' ); ?>">
 		<?php for ( $tick = 0; $tick <= 4; ++$tick ) : $y = 215 - $tick * 47.5; ?>
 			<line x1="50" y1="<?php echo esc_attr( $y ); ?>" x2="935" y2="<?php echo esc_attr( $y ); ?>" stroke="#d9e1ec"/><text x="42" y="<?php echo esc_attr( $y + 4 ); ?>" text-anchor="end" font-size="12"><?php echo esc_html( round( $max * $tick / 4, 1 ) ); ?></text>
 		<?php endfor; ?>
@@ -56,7 +56,7 @@ function utr_render_report_chart( $title, $table, $where, $filters, $unit ) {
 			</g>
 		<?php endforeach; ?>
 		<?php $index = 0; foreach ( $data as $row ) : if ( 0 === $index % max( 1, (int) ceil( count( $data ) / 6 ) ) || $index === count( $data ) - 1 ) : ?>
-		<text x="<?php echo esc_attr( 65 + $index * 855 / max( 1, count( $data ) - 1 ) ); ?>" y="245" text-anchor="middle" font-size="11"><?php echo esc_html( substr( $row['label'], 0, 10 ) ); ?></text>
+		<text x="<?php echo esc_attr( 65 + $index * 855 / max( 1, count( $data ) - 1 ) ); ?>" y="285" text-anchor="middle" font-size="11"><?php echo esc_html( substr( $row['label'], 0, 10 ) ); ?></text>
 		<?php endif; ++$index; endforeach; ?>
 		</svg></div>
 		<?php if ( 1 === $max && ! array_filter( $data, function ( $row ) { return $row['organic'] || $row['sessions'] || $row['browsers']; } ) ) : ?><p>Belum ada data sesuai filter.</p><?php endif; ?>

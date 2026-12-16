@@ -2,7 +2,7 @@
 /**
  * Plugin Name: UTM Traffic Recorder
  * Description: Records pageviews and UTM parameters, with a private WordPress admin report and CSV export.
- * Version: 2.6.22
+ * Version: 2.6.23
  * Requires at least: 6.0
  * Requires PHP: 7.4
  * Plugin URI: https://www.mtalkblog.com
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'UTR_VERSION', '2.6.22' );
+define( 'UTR_VERSION', '2.6.23' );
 define( 'UTR_FILE', __FILE__ );
 require_once __DIR__ . '/includes/activity-log.php';
 require_once __DIR__ . '/includes/report-charts.php';

@@ -11,7 +11,7 @@ const createChart = () => {
   toggles.forEach(input => { input.matches = () => true; input.closest = () => chart; });
   return {toggles, series, status};
 };
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../utm-traffic-recorder/assets/report-charts.js'), 'utf8'), {document: {addEventListener(type, callback) { assert.equal(type, 'change'); onChange = callback; }}});
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../utm-traffic-recorder/assets/report-charts.js'), 'utf8'), {document: {querySelectorAll: () => [], readyState: 'complete', addEventListener(type, callback) { assert.equal(type, 'change'); onChange = callback; }}});
 const first = createChart();
 const second = createChart();
 first.toggles[0].checked = false;
